@@ -20,16 +20,34 @@ module "local_wazuh" {
 output "host_private_ip" {
   value = module.local_wazuh.host_private_ip
 }
+
 output "wazuh-cluster" {
   value = module.local_wazuh.wazuh-cluster
 }
+
 ## Monitored container
 ######################
 module "monitored_container" {
   source = "../modules/monitored_container"
   wazuh_ip = module.local_wazuh.host_private_ip
 }
+
 output "monitored_container" {
-  value = module.monitored_container.monitored_container
+  value = module.monitored_container.this
+}
+
+output "monitored_container_ip" {
+  value = module.monitored_container.monitored_container_ip
+}
+
+## Metasploit container
+######################
+module "metasploit_container" {
+  source = "../modules/metasploit_container"
+  target_ip = module.monitored_container.monitored_container_ip
+}
+
+output "metasploit_container" {
+  value = module.metasploit_container.this
 }
 

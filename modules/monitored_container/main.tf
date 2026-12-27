@@ -2,7 +2,7 @@ variable "wazuh_ip"{
   type = string
 }
 
-resource "docker_container" "monitored_container" {
+resource "docker_container" "this" {
   image = "ubuntu:24.04"
   name  = "monitored_container"
   network_mode = "bridge"
@@ -17,6 +17,9 @@ resource "docker_container" "monitored_container" {
   }
 }
 
-output "monitored_container" {
-  value = docker_container.monitored_container
+output "this" {
+  value = docker_container.this
+}
+output "monitored_container_ip" {
+  value = docker_container.this.network_data[0].ip_address
 }
