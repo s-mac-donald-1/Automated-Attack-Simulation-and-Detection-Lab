@@ -1,7 +1,7 @@
 # Automated-Attack-Simulation-and-Detection-Lab
 
 
-A simple and extensible lab for testing exploits, detections and defensive configurations. Designed to be 
+A simple and extensible lab for testing exploits, detections and defensive configurations.
 
 ## Requirements
 - Requires terraform, docker,docker-compose, python, and internet connection for application installations 
