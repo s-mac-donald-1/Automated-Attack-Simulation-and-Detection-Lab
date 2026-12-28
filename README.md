@@ -1,4 +1,5 @@
-# wazuh-lab
+# Automated-Attack-Simulation-and-Detection-Lab
+
 
 A simple and extensible lab for testing exploits, detections and defensive configurations. Designed to be 
 
