@@ -30,6 +30,8 @@ output "wazuh-cluster" {
 module "monitored_container" {
   source = "../modules/monitored_container"
   wazuh_ip = module.local_wazuh.host_private_ip
+
+  depends_on = [module.local_wazuh]
 }
 
 output "monitored_container" {
@@ -45,6 +47,8 @@ output "monitored_container_ip" {
 module "metasploit_container" {
   source = "../modules/metasploit_container"
   target_ip = module.monitored_container.monitored_container_ip
+
+  depends_on = [module.monitored_container]
 }
 
 output "metasploit_container" {
